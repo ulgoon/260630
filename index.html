@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="header">
+    <div class="header-row">
+      <h1 class="app-title">Tasks</h1>
+      <span class="task-count" id="count"></span>
+    </div>
+    <nav class="filters" role="tablist" aria-label="Filter tasks">
+      <button class="filter-btn active" role="tab" aria-selected="true"  data-filter="active" onclick="setFilter(this)">Active</button>
+      <button class="filter-btn"        role="tab" aria-selected="false" data-filter="all"    onclick="setFilter(this)">All</button>
+      <button class="filter-btn"        role="tab" aria-selected="false" data-filter="done"   onclick="setFilter(this)">Done</button>
+    </nav>
+  </header>
+
+  <main id="list" class="task-list" aria-live="polite"></main>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fab" onclick="onFabClick()" aria-label="새 작업 추가" aria-expanded="false">
+  <svg class="fab-icon fab-icon-plus" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <path d="M11 3.5V18.5M3.5 11H18.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>
+  <svg class="fab-icon fab-icon-trash" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M3 6H17" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M8 6V4H12V6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 6L6.5 16H13.5L15 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeSheet()" aria-hidden="true"></div>
+
+<!-- Confirm modal -->
+<div class="confirm-overlay" id="confirm-overlay" onclick="closeConfirm()" aria-hidden="true"></div>
+<div class="confirm-modal" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+  <p class="confirm-title" id="confirm-title">완료된 작업 삭제</p>
+  <p class="confirm-body" id="confirm-body"></p>
+  <div class="confirm-actions">
+    <button class="confirm-cancel" onclick="closeConfirm()">취소</button>
+    <button class="confirm-ok" onclick="clearDone()">삭제</button>
+  </div>
+</div>
+
+<!-- Bottom sheet -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h2 class="sheet-heading" id="sheet-title">New Task</h2>
+
+  <form id="form" onsubmit="handleSubmit(event)" novalidate>
+    <div class="field">
+      <label class="field-label" for="f-title">Title</label>
+      <input class="field-input" id="f-title" type="text"
+             placeholder="What needs to be done?" required maxlength="120" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-desc">Description</label>
+      <textarea class="field-area" id="f-desc"
+                placeholder="Additional details (optional)" maxlength="400"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-due">Due Date</label>
+      <input class="field-input" id="f-due" type="date">
+    </div>
+    <button class="submit-btn" id="submit-btn" type="submit">Add Task</button>
+  </form>
+</div>
+
+<script src="src/todo.js"></script>
+</body>
+</html>
