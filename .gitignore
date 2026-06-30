@@ -1,0 +1,16 @@
+# Claude Code — local settings (machine-specific, not for sharing)
+.claude/settings.local.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
